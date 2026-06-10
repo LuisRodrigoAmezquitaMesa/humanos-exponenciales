@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Humanos Exponenciales — Reto AI Academy (P1)</title>
+
+<!-- Frameworks por CDN (necesita internet para verse): Reveal.js (slides) + Chart.js (gráficas) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css" />
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+<style>
+  :root{ --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --ink:#e8eaed; --mut:#9aa3af;
+         --acc:#4f9cff; --good:#36c08a; --warn:#e0a24a; --purple:#b79cff; }
+  .reveal{ font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif; font-size:30px; color:var(--ink); }
+  .reveal .slides{ text-align:left; }
+  .reveal section{ }
+  body{ background:var(--bg); }
+  .reveal .backgrounds{ background:var(--bg); }
+  .reveal h1{ font-size:1.7em; color:#fff; line-height:1.1; }
+  .reveal h2{ font-size:1.25em; color:#fff; margin-bottom:.4em; }
+  .reveal h3{ font-size:.8em; color:var(--mut); font-weight:600; }
+  .reveal p, .reveal li{ color:var(--ink); }
+  .reveal .muted{ color:var(--mut); }
+  .reveal .acc{ color:var(--acc); } .reveal .good{ color:var(--good); } .reveal .warn{ color:var(--warn); }
+  .reveal em{ color:var(--acc); font-style:normal; font-weight:700; }
+  .kicker{ display:inline-block; font-size:.5em; letter-spacing:.12em; text-transform:uppercase;
+           color:var(--acc); border:1px solid var(--line); border-radius:999px; padding:.25em .8em; margin-bottom:.6em; }
+  .cards{ display:flex; gap:18px; margin-top:14px; }
+  .card{ flex:1; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .card .t{ font-size:.62em; color:var(--acc); letter-spacing:.04em; text-transform:uppercase; }
+  .card .h{ font-size:.9em; color:#fff; font-weight:700; margin:.2em 0; }
+  .card .d{ font-size:.62em; color:var(--mut); }
+  .kpis{ display:flex; gap:18px; margin-top:10px; }
+  .kpi{ flex:1; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; text-align:center; }
+  .kpi .n{ font-size:1.4em; font-weight:800; color:#fff; }
+  .kpi .l{ font-size:.5em; color:var(--mut); }
+  .reveal .chip{ display:inline-block; font-size:.55em; padding:.25em .7em; border-radius:999px; border:1px solid var(--line); margin:.15em .2em; color:var(--mut); }
+  .flow{ display:flex; align-items:center; gap:10px; margin-top:18px; flex-wrap:wrap; }
+  .node{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; flex:1; min-width:0; }
+  .node .s{ font-size:.55em; color:var(--acc); } .node .n{ font-size:.78em; color:#fff; font-weight:700; }
+  .node .x{ font-size:.5em; color:var(--mut); }
+  .arrow{ color:var(--acc); font-size:1.2em; }
+  .chartbox{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; height:320px; }
+  .small{ font-size:.55em; } .tiny{ font-size:.48em; }
+  .reveal a{ color:var(--acc); }
+  .reveal .slide-number{ color:var(--mut); }
+  .two{ display:flex; gap:26px; align-items:center; } .two>div{ flex:1; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1 · Portada -->
+  <section data-auto-animate>
+    <span class="kicker">Reto AI Academy · Proyecto 1</span>
+    <h1>Humanos<span class="acc"> Exponenciales</span></h1>
+    <p class="muted" style="font-size:.8em; margin-top:.2em;">Un <em>sistema de prompts</em> que responde la pregunta que todos se hacen:</p>
+    <h2 style="margin-top:.3em;">"Quiero usar IA en mi trabajo… <span class="warn">¿por dónde empiezo?</span>"</h2>
+    <p class="small muted" style="margin-top:1em;">Luis Rodrigo Amézquita Mesa &nbsp;|&nbsp; usa ← → para avanzar</p>
+    <aside class="notes">Hola. Les voy a mostrar un sistema que convierte “quiero usar IA” en un plan concreto y medible. No hay que ser técnico para usarlo.</aside>
+  </section>
+
+  <!-- 2 · El problema -->
+  <section>
+    <span class="kicker">El problema</span>
+    <h2>Cada semana se nos van <span class="warn">horas</span> en lo mismo</h2>
+    <p>Depurar el correo, consolidar reportes, agendar reuniones, hacer seguimiento, preparar presentaciones…</p>
+    <p style="margin-top:.6em;">Y la pregunta clave —<em>¿qué de esto debería automatizar, qué necesita IA y qué debe seguir siendo humano?</em>— hoy se responde <span class="warn">casi siempre a ojo</span>.</p>
+    <p class="small muted" style="margin-top:1em;">Respaldado por evidencia: el 64% de las personas dice no tener tiempo/energía para su trabajo (Microsoft, 31.000 encuestados).</p>
+    <aside class="notes">El problema es universal y no técnico: el tiempo se va en trabajo repetitivo y nadie sabe por dónde empezar con IA.</aside>
+  </section>
+
+  <!-- 3 · La idea -->
+  <section>
+    <span class="kicker">La idea</span>
+    <h2>Un "cerebro" de <span class="acc">3 prompts encadenados</span></h2>
+    <p class="muted small">La salida de uno es la entrada del siguiente. Vuelve el análisis un método <em>repetible y medible</em>.</p>
+    <div class="flow">
+      <div class="node"><div class="s">PROMPT A</div><div class="n">Inventario</div><div class="x">lista lo que haces</div></div>
+      <span class="arrow">→</span>
+      <div class="node"><div class="s">PROMPT B</div><div class="n">Diagnóstico</div><div class="x">qué vale, qué sobra, cuánto cuesta</div></div>
+      <span class="arrow">→</span>
+      <div class="node"><div class="s">PROMPT C</div><div class="n">Ruta de IA</div><div class="x">qué automatizar + ahorro + indicadores</div></div>
+    </div>
+    <aside class="notes">Tres instrucciones que trabajan como una línea de producción. Eso lo hace un “sistema”, no un prompt suelto.</aside>
+  </section>
+
+  <!-- 4 · Qué hace cada prompt -->
+  <section>
+    <span class="kicker">Qué hace cada uno</span>
+    <h2>De tu día a una <span class="good">hoja de ruta</span></h2>
+    <div class="cards">
+      <div class="card"><div class="t">A · Inventario</div><div class="h">"¿Qué hago?"</div><div class="d">Estructura tu jornada desde tu rastro digital o tu registro guiado.</div></div>
+      <div class="card"><div class="t">B · Diagnóstico</div><div class="h">"¿Qué vale?"</div><div class="d">Clasifica valor, mide tiempos y detecta lo repetitivo (con método de ingeniería).</div></div>
+      <div class="card"><div class="t">C · Ruta</div><div class="h">"¿Qué hago con IA?"</div><div class="d">Rutea cada tarea a Humano / Automatización / IA, con ahorro en horas e indicadores.</div></div>
+    </div>
+    <aside class="notes">A pregunta qué haces, B lo diagnostica, C te da la ruta con números.</aside>
+  </section>
+
+  <!-- 5 · El resultado -->
+  <section>
+    <span class="kicker">El resultado (ejemplo real)</span>
+    <h2>De coordinar… a <span class="good">liderar</span></h2>
+    <div class="two">
+      <div>
+        <div class="chartbox"><canvas id="chValor"></canvas></div>
+      </div>
+      <div>
+        <div class="kpis" style="flex-direction:column;">
+          <div class="kpi"><div class="n good">~40 h/mes</div><div class="l">recuperables (~46% de la jornada)</div></div>
+          <div class="kpi"><div class="n">~$1.6M</div><div class="l">COP/mes (supuesto)</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="tiny muted" style="margin-top:.6em;">Datos sintéticos de una jornada de coordinador. Las cifras se validan con el antes/después real.</p>
+    <aside class="notes">El tiempo en trabajo de valor sube del 28% hacia 45%. Se recuperan ~40 horas al mes. Cifras de un ejemplo, no promesa.</aside>
+  </section>
+
+  <!-- 6 · La ruta de IA -->
+  <section>
+    <span class="kicker">La ruta de IA</span>
+    <h2>Dónde te conviene, <span class="acc">priorizado</span></h2>
+    <div class="chartbox" style="height:360px;"><canvas id="chAhorro"></canvas></div>
+    <p class="tiny muted" style="margin-top:.5em;">Horas/mes que libera cada tarea. El <span class="good">triage de correo (IA)</span> es el <em>quick-win</em>: máximo impacto, fácil de implementar.</p>
+    <aside class="notes">No todo se automatiza igual. El correo es el mayor ahorro y el más fácil: por ahí se empieza.</aside>
+  </section>
+
+  <!-- 7 · Por qué profesional -->
+  <section>
+    <span class="kicker">Por qué es serio, no una demo</span>
+    <h2>Método + evidencia + <span class="good">cuidado de las personas</span></h2>
+    <div class="cards">
+      <div class="card"><div class="t">Método</div><div class="h">Ingeniería</div><div class="d">Métodos y tiempos, "eliminar antes de automatizar", ruteo por 4 criterios.</div></div>
+      <div class="card"><div class="t">Evidencia</div><div class="h">11 estudios</div><div class="d">MIT, Harvard/BCG, Microsoft… y su contraevidencia. Nada inventado.</div></div>
+      <div class="card"><div class="t">Bienestar</div><div class="h">No vigilar</div><div class="d">Se automatiza para <em>descargar</em>, no para exigir más. Datos privados.</div></div>
+    </div>
+    <aside class="notes">Tres diferenciadores: rigor de ingeniería, respaldo en estudios reales, y foco en el bienestar y la privacidad.</aside>
+  </section>
+
+  <!-- 8 · Portable / cualquiera -->
+  <section>
+    <span class="kicker">Para cualquiera</span>
+    <h2>No necesitas ser técnico — y es <span class="acc">portable</span></h2>
+    <div class="two">
+      <div>
+        <p class="small">Lo usas copiando 3 textos en un chat. Y la misma lógica corre en dos mundos:</p>
+        <p style="margin-top:.5em;"><span class="chip">ChatGPT</span><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">Copilot</span></p>
+        <p class="small muted">↕ misma lógica</p>
+        <p><span class="chip">Microsoft 365 Copilot</span><span class="chip">Power Platform</span></p>
+      </div>
+      <div>
+        <div class="card"><div class="t">Idea clave</div><div class="h">"Stack dual"</div><div class="d">Prototipo con herramientas abiertas; producción dentro del ecosistema de mi empresa. La misma receta, otra cocina.</div></div>
+      </div>
+    </div>
+    <aside class="notes">Cualquiera lo corre pegando texto. Y es portable: lo que pruebo afuera, lo llevo a las herramientas de mi empresa.</aside>
+  </section>
+
+  <!-- 9 · Cómo se prueba -->
+  <section>
+    <span class="kicker">Cómo se prueba</span>
+    <h2>En <span class="good">3 pasos</span></h2>
+    <div class="flow" style="gap:14px;">
+      <div class="node"><div class="s">1</div><div class="n">Pega el Prompt A</div><div class="x">+ tus actividades</div></div>
+      <span class="arrow">→</span>
+      <div class="node"><div class="s">2</div><div class="n">Pega el Prompt B</div><div class="x">con lo que dio A</div></div>
+      <span class="arrow">→</span>
+      <div class="node"><div class="s">3</div><div class="n">Pega el Prompt C</div><div class="x">con lo que dio B</div></div>
+    </div>
+    <p class="small muted" style="margin-top:1em;">Validas que tenga sentido y listo: tienes tu ruta de IA con ahorro estimado.</p>
+    <aside class="notes">Tres pegues en un chat. Cualquiera del equipo lo reutiliza.</aside>
+  </section>
+
+  <!-- 10 · Cierre -->
+  <section data-auto-animate>
+    <span class="kicker">En conclusión</span>
+    <h1>De <span class="warn">"¿por dónde empiezo?"</span><br/>a <span class="good">un plan con números</span></h1>
+    <p class="small muted" style="margin-top:.8em;">Humanos Exponenciales · Proyecto 1 — Sistema de prompts.</p>
+    <p class="small" style="margin-top:.6em;">👉 Pruébalo / repo: <span class="acc">[pega aquí tu link público]</span></p>
+    <p class="tiny muted" style="margin-top:1.2em;">Si te sirvió, deja tu 👍 en la clase y compártelo 🙌</p>
+    <aside class="notes">Cierre: la promesa cumplida. Pido el voto y comparto el link.</aside>
+  </section>
+
+</div></div>
+
+<script>
+  // Estilo global de las gráficas (acorde al tema oscuro)
+  Chart.defaults.color = '#9aa3af';
+  Chart.defaults.font.family = 'system-ui, Segoe UI, Roboto, Arial, sans-serif';
+  Chart.defaults.font.size = 13;
+
+  function initCharts(){
+    // % de tu tiempo en trabajo de valor: Antes vs Meta
+    new Chart(document.getElementById('chValor'), {
+      type:'bar',
+      data:{ labels:['Antes','Meta'],
+        datasets:[{ data:[28,45], backgroundColor:['#e0a24a','#36c08a'], borderRadius:8, barThickness:80 }] },
+      options:{ responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{display:false}, title:{display:true, text:'% de tu tiempo en trabajo de VALOR', color:'#e8eaed', font:{size:15}} },
+        scales:{ y:{ beginAtZero:true, max:60, ticks:{ callback:v=>v+'%' }, grid:{color:'#2a2f3a'} }, x:{ grid:{display:false} } } }
+    });
+    // Horas/mes liberadas por tarea (ruteo)
+    new Chart(document.getElementById('chAhorro'), {
+      type:'bar',
+      data:{ labels:['Correo (IA)','Agendar (Auto)','Reporte (Hiper)','Actas (IA)','Re-digitar (Auto)','Presentación (IA)','Consultas (Humano)','1:1 (Humano)'],
+        datasets:[{ data:[12.65,6.85,6.44,4.14,3.07,1.73,1.69,0.35],
+          backgroundColor:['#4f9cff','#36c08a','#e0a24a','#4f9cff','#36c08a','#4f9cff','#b79cff','#b79cff'], borderRadius:6 }] },
+      options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{display:false}, title:{display:true, text:'Horas/mes liberadas por tarea', color:'#e8eaed', font:{size:15}} },
+        scales:{ x:{ beginAtZero:true, ticks:{ callback:v=>v+' h' }, grid:{color:'#2a2f3a'} }, y:{ grid:{display:false} } } }
+    });
+  }
+
+  Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', controls:true, progress:true });
+  Reveal.on('ready', initCharts);
+</script>
+</body>
+</html>

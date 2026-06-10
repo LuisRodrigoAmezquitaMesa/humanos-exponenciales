@@ -1,0 +1,57 @@
+{
+  "proceso": "Jornada de coordinación (n=1)",
+  "casos": [
+    {
+      "nombre": "Asistente de IA para triage y respuesta de correo",
+      "tarea": "T-01",
+      "ruteo": "IA",
+      "herramienta": "Copilot 365 (Outlook)",
+      "ahorro_h_mes": 12.65,
+      "ahorro_cop_mes": 506000,
+      "dimensiones": ["eficiencia_operativa", "talento"],
+      "complejidad": "Bajo",
+      "nivel_evolucion_actual": 1,
+      "datos_disponibles": true,
+      "herramienta_disponible": true
+    },
+    {
+      "nombre": "Reporte semanal autogenerado (hiperautomatización)",
+      "tarea": "T-02",
+      "ruteo": "Hiperautomatizacion",
+      "herramienta": "Power Automate + Copilot",
+      "ahorro_h_mes": 6.44,
+      "ahorro_cop_mes": 257600,
+      "dimensiones": ["eficiencia_operativa", "servicio"],
+      "complejidad": "Medio",
+      "nivel_evolucion_actual": 1,
+      "datos_disponibles": true,
+      "herramienta_disponible": true
+    },
+    {
+      "nombre": "Agendamiento automático de reuniones",
+      "tarea": "T-03",
+      "ruteo": "Automatizacion",
+      "herramienta": "Power Automate + Bookings",
+      "ahorro_h_mes": 6.85,
+      "ahorro_cop_mes": 274000,
+      "dimensiones": ["eficiencia_operativa"],
+      "complejidad": "Bajo",
+      "nivel_evolucion_actual": 1,
+      "datos_disponibles": true,
+      "herramienta_disponible": true
+    },
+    {
+      "nombre": "Eliminar doble digitación Excel↔sistema (RPA)",
+      "tarea": "T-08",
+      "ruteo": "Automatizacion",
+      "herramienta": "Power Automate / RPA",
+      "ahorro_h_mes": 3.07,
+      "ahorro_cop_mes": 122800,
+      "dimensiones": ["eficiencia_operativa", "cumplimiento_normativo"],
+      "complejidad": "Alto",
+      "nivel_evolucion_actual": 2,
+      "datos_disponibles": true,
+      "herramienta_disponible": false
+    }
+  ]
+}

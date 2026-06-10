@@ -1,0 +1,23 @@
+{
+  "proceso": "Jornada de coordinación (n=1)",
+  "alcance": "n=1 personal",
+  "fuente_traza": "Viva/Graph (sintético)",
+  "perfil_cargo": null,
+  "parametros": {
+    "FV": 1.0,
+    "suplementos": 0.15,
+    "costo_hora_cop": 40000,
+    "dias_habiles_mes": 22
+  },
+  "traza": [
+    { "actividad": "Depurar bandeja de correo", "aplicativo": "Outlook", "frecuencia": "diaria", "duracion_min_prom": 60, "volumen_mes": 22, "entrada": "correos (texto libre)", "salida": "correos atendidos", "cliente": "equipo" },
+    { "actividad": "Consolidar reporte semanal de avance", "aplicativo": "Excel", "frecuencia": "semanal", "duracion_min_prom": 120, "volumen_mes": 4, "entrada": "datos de 4 fuentes (estructurado)", "salida": "reporte", "cliente": "gerencia" },
+    { "actividad": "Agendar y reagendar reuniones", "aplicativo": "Outlook", "frecuencia": "diaria", "duracion_min_prom": 25, "volumen_mes": 22, "entrada": "solicitudes (estructurado)", "salida": "agenda", "cliente": "equipo" },
+    { "actividad": "Hacer seguimiento a compromisos de actas", "aplicativo": "OneNote", "frecuencia": "semanal", "duracion_min_prom": 90, "volumen_mes": 4, "entrada": "actas (texto libre)", "salida": "tareas con responsable", "cliente": "equipo" },
+    { "actividad": "Preparar presentación de estado", "aplicativo": "PowerPoint", "frecuencia": "mensual", "duracion_min_prom": 180, "volumen_mes": 1, "entrada": "reporte (estructurado)", "salida": "presentación", "cliente": "comité" },
+    { "actividad": "Responder consultas de criterio del equipo", "aplicativo": "Teams", "frecuencia": "diaria", "duracion_min_prom": 40, "volumen_mes": 22, "entrada": "preguntas (texto libre)", "salida": "decisiones", "cliente": "equipo" },
+    { "actividad": "Conducir 1:1 de liderazgo", "aplicativo": "Teams", "frecuencia": "semanal", "duracion_min_prom": 45, "volumen_mes": 8, "entrada": "contexto persona (texto libre)", "salida": "acuerdos de desarrollo", "cliente": "colaborador" },
+    { "actividad": "Re-digitar datos entre Excel y sistema", "aplicativo": "Excel+Sistema", "frecuencia": "semanal", "duracion_min_prom": 50, "volumen_mes": 4, "entrada": "datos (estructurado)", "salida": "registros en sistema", "cliente": "sistema" },
+    { "actividad": "Generar reporte de control que nadie consume", "aplicativo": "Excel", "frecuencia": "semanal", "duracion_min_prom": 40, "volumen_mes": 4, "entrada": "datos (estructurado)", "salida": "reporte", "cliente": "[nadie]" }
+  ]
+}

@@ -1,0 +1,36 @@
+# Artefactos generados por los runners (no versionar)
+salida.md
+salida_*.md
+ranking.md
+dry_run_prompts.md
+entrada_p4.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secretos / entorno (NUNCA versionar claves)
+.env
+*.local
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# ----------------------------------------------------------------------------
+# REPO PÚBLICO: material interno SURA y contenido de terceros (NO publicar).
+# Estas carpetas viven solo en OneDrive; el repo público lleva la solución.
+# ----------------------------------------------------------------------------
+60_Indicador_IA/
+90_Psicosocial/
+# Config local de Claude Code (rutas de esta máquina) y contexto interno del indicador
+.claude/
+CLAUDE.md
+# Informacion_Base: interno SURA, EXCEPTO el estado del arte (investigación propia)
+80_Informacion_Base/*
+!80_Informacion_Base/Estado_del_Arte_Adopcion_IA/
+# Reto_Platzi: solo el portafolio propio; las páginas guardadas son contenido de Platzi
+70_Reto_Platzi/*
+!70_Reto_Platzi/00_PORTAFOLIO_RETO.md

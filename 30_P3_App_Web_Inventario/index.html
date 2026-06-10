@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Humanos Exponenciales — Mi adopción de IA</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#181b22; --line:#272b34; --ink:#e8eaed; --mut:#9aa3af;
+    --acc:#4f9cff; --good:#36c08a; --warn:#e0a24a; --pill:#222631;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0}
+  header .tag{font-size:12px;color:var(--mut)}
+  .wrap{max-width:880px;margin:0 auto;padding:24px}
+  .banner{background:#1d2330;border:1px solid var(--line);color:var(--mut);font-size:13px;padding:10px 14px;border-radius:10px;margin-bottom:18px}
+  .steps{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+  .step{font-size:13px;color:var(--mut);background:var(--pill);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+  .step.active{color:var(--ink);border-color:var(--acc)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+  h2{font-size:16px;margin:0 0 4px}
+  .sub{color:var(--mut);font-size:13px;margin:0 0 16px}
+  label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+  input,textarea{width:100%;background:#0d0f14;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px;font:inherit}
+  textarea{min-height:90px;resize:vertical}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:180px}
+  button{background:var(--acc);color:#06122a;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+  .actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600}
+  .pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+  .pill.IA{color:#9ad0ff;border-color:#28527a}
+  .pill.Automatizacion{color:#9af0c8;border-color:#1f5c45}
+  .pill.Hiperautomatizacion{color:#ffd9a0;border-color:#7a5a28}
+  .pill.Humano{color:#d7c2ff;border-color:#4a3a7a}
+  .kpis{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
+  .kpi{flex:1;min-width:150px;background:#0d0f14;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .kpi .n{font-size:24px;font-weight:700}
+  .kpi .l{font-size:12px;color:var(--mut)}
+  .bar{height:26px;background:#0d0f14;border:1px solid var(--line);border-radius:7px;overflow:hidden;position:relative;margin:6px 0}
+  .bar>span{display:block;height:100%}
+  .bar .lab{position:absolute;left:10px;top:3px;font-size:12px;color:var(--ink)}
+  .legend{font-size:12px;color:var(--mut);margin-top:4px}
+  .hide{display:none}
+  .foot{color:var(--mut);font-size:12px;margin-top:8px}
+  code{background:#0d0f14;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Humanos Exponenciales</h1>
+  <span class="tag">Mi adopción de IA · de "¿por dónde empiezo?" al impacto medido</span>
+</header>
+
+<div class="wrap">
+  <div class="banner">
+    🧪 <b>Prototipo (datos sintéticos)</b> — demuestra el recorrido. En producción interna = <b>Power Apps + Dataverse</b>
+    (ver <code>espejo_power_platform.md</code>); el análisis lo corre el motor (P2) y la priorización P5.
+    Dato individual <b>privado</b>; equipo <b>agregado y anonimizado</b>.
+  </div>
+
+  <div class="steps">
+    <span class="step active" data-s="1">1 · Quién eres</span>
+    <span class="step" data-s="2">2 · Tus actividades</span>
+    <span class="step" data-s="3">3 · Tu ruta de IA</span>
+    <span class="step" data-s="4">4 · Antes / después</span>
+  </div>
+
+  <!-- 1 Onboarding -->
+  <section class="card" data-screen="1">
+    <h2>1. Cuéntanos quién eres</h2>
+    <p class="sub">Tu rol enmarca el análisis. (Demo: puedes dejar los valores de ejemplo.)</p>
+    <div class="row">
+      <div><label>Nombre</label><input id="nombre" value="Coordinador/a (ejemplo)"/></div>
+      <div><label>Rol</label><input id="rol" value="Líder / Coordinador"/></div>
+      <div><label>Equipo</label><input id="equipo" value="Operación"/></div>
+    </div>
+    <div class="actions"><button onclick="go(2)">Continuar →</button></div>
+  </section>
+
+  <!-- 2 Captura -->
+  <section class="card hide" data-screen="2">
+    <h2>2. Cuéntanos tus actividades</h2>
+    <p class="sub">Aportas la <b>estructura</b> (tus tareas y entregables) y las funciones del cargo; los <b>tiempos los estima Viva</b> y tú los confirmas — <b>no</b> escribes un diario.</p>
+    <label>¿Qué haces en una semana típica?</label>
+    <textarea id="acts">Depuro el correo, consolido el reporte semanal, agendo y reagendo reuniones, hago seguimiento a compromisos de actas, preparo la presentación de estado, respondo consultas del equipo, llevo 1:1, re-digito datos entre Excel y el sistema...</textarea>
+    <label>Funciones y responsabilidades del cargo (should-be)</label>
+    <textarea id="perfil">Asegurar la operación y los compromisos del equipo con calidad y trazabilidad; desarrollar a las personas; reportar a gerencia.</textarea>
+    <div class="actions">
+      <button onclick="analizar()">Analizar con IA →</button>
+      <button class="ghost" onclick="go(1)">← Atrás</button>
+    </div>
+    <p class="foot">En el prototipo, «Analizar» carga un resultado precalculado. En real: el motor A→B→C (P2) corre sobre tu traza de Viva/Graph + este registro guiado; luego, en una <b>confirmación periódica ligera</b>, validas los tiempos estimados. Plantilla: <code>00_Motor/plantillas/registro_actividad.md</code>.</p>
+  </section>
+
+  <!-- 3 Resultados / ruta -->
+  <section class="card hide" data-screen="3">
+    <h2>3. Tu ruta de adopción de IA</h2>
+    <p class="sub">Cada tarea ruteada a <b>Humano</b> (potenciar) / <b>Automatización</b> / <b>IA</b> / <b>Hiperautomatización</b>, con ahorro estimado.</p>
+    <table id="ruteo"></table>
+    <div class="actions">
+      <button onclick="go(4)">Ver mi impacto →</button>
+      <button class="ghost" onclick="go(2)">← Atrás</button>
+    </div>
+  </section>
+
+  <!-- 4 Antes / después -->
+  <section class="card hide" data-screen="4">
+    <h2>4. El antes y el después</h2>
+    <p class="sub">El medidor de impacto: línea base vs. meta tras implementar.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="n" id="kHoras">~40 h/mes</div><div class="l">recuperables (~46% de la jornada)</div></div>
+      <div class="kpi"><div class="n">28% → 45%</div><div class="l">tiempo en trabajo de valor (VA)</div></div>
+      <div class="kpi"><div class="n" id="kCop">~$1.6M</div><div class="l">COP/mes (supuesto $40k/h)</div></div>
+    </div>
+
+    <h3 style="font-size:14px;margin:10px 0 2px">% tiempo en trabajo de valor</h3>
+    <div class="bar"><span style="width:28%;background:var(--warn)"></span><span class="lab">Antes · 28%</span></div>
+    <div class="bar"><span style="width:45%;background:var(--good)"></span><span class="lab">Meta · 45%</span></div>
+    <p class="legend">Recuperar la coordinación automatizable reinvierte el tiempo en liderazgo.</p>
+
+    <h3 style="font-size:14px;margin:18px 0 2px">Batería de indicadores (E1) — Persona vs. Agente</h3>
+    <table id="indicadores"></table>
+    <p class="foot">La priorización del caso de uso de mayor impacto la ordena P5 (impacto × facilidad).</p>
+    <div class="actions"><button class="ghost" onclick="go(1)">↺ Empezar de nuevo</button></div>
+  </section>
+</div>
+
+<script>
+// ---- Datos sintéticos (del ejemplo n=1 de 10_P1) ----
+const RUTEO = [
+  ["T-01","Depurar correo","IA","Copilot (clasificar/priorizar)","50%","12.65"],
+  ["T-03","Agendar reuniones","Automatizacion","Power Automate + Bookings","65%","6.85"],
+  ["T-02","Reporte semanal","Hiperautomatizacion","Power Automate + Copilot","70%","6.44"],
+  ["T-04","Seguimiento de actas","IA","Copilot (extraer compromisos)","60%","4.14"],
+  ["T-08","Re-digitar datos","Automatizacion","Power Automate / RPA","80%","3.07"],
+  ["T-05","Presentación de estado","IA","Copilot en PowerPoint","50%","1.73"],
+  ["T-06","Consultas de criterio","Humano","Copilot solo como apoyo","10%","1.69"],
+  ["T-07","1:1 de liderazgo","Humano","Copilot prepara notas","5%","0.35"],
+];
+const INDICADORES = [
+  ["IND-01","% tiempo en trabajo de valor","Persona","28%","45%","Impacto"],
+  ["IND-02","Horas liberadas por IA/automatización","Agente","0","30 h/mes","Impacto"],
+  ["IND-03","% correos priorizados por IA","Agente","0%","70%","Gestión"],
+  ["IND-04","Tiempo de ciclo del reporte semanal","Agente","138 min","45 min","Gestión"],
+  ["IND-05","% compromisos de actas con seguimiento auto","Agente","0%","80%","Gestión"],
+];
+
+function go(n){
+  document.querySelectorAll('[data-screen]').forEach(s=>s.classList.toggle('hide', s.dataset.screen!=String(n)));
+  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active', s.dataset.s==String(n)));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function analizar(){
+  // Prototipo: carga el resultado precalculado. En real -> motor A->B->C (P2).
+  const t = document.getElementById('ruteo');
+  t.innerHTML = '<tr><th>Tarea</th><th>Ruteo</th><th>Herramienta</th><th>% red.</th><th>Ahorro h/mes</th></tr>' +
+    RUTEO.map(r=>`<tr><td><b>${r[0]}</b> ${r[1]}</td><td><span class="pill ${r[2]}">${r[2]}</span></td><td>${r[3]}</td><td>${r[4]}</td><td><b>${r[5]}</b></td></tr>`).join('');
+  const i = document.getElementById('indicadores');
+  i.innerHTML = '<tr><th>ID</th><th>Indicador</th><th>Ejecuta</th><th>Antes</th><th>Meta</th><th>Tipo</th></tr>' +
+    INDICADORES.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><b>${r[4]}</b></td><td>${r[5]}</td></tr>`).join('');
+  go(3);
+}
+</script>
+</body>
+</html>

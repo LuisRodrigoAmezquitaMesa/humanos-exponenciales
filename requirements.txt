@@ -1,0 +1,11 @@
+# Humanos Exponenciales — dependencias
+# ----------------------------------------------------------------------------
+# El NÚCLEO es solo-stdlib (Python 3.8+): runner P2, graph_trace P4, priorizador P5 y tests
+# NO requieren instalar nada. Las llamadas a la API usan urllib (sin SDK).
+#
+# La única dependencia externa es el servidor MCP de P4 (40_P4_Agente_MCP/mcp_trace_server.py):
+mcp[cli]>=1.0            # solo para correr el servidor MCP de P4 (obtener_traza)
+
+# Claves por variable de entorno (NO en código):
+#   ANTHROPIC_API_KEY   -> runner P2 (Claude)
+#   OPENAI_API_KEY      -> priorizador P5 (--engine openai)

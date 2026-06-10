@@ -1,0 +1,18 @@
+{
+  "//": "Config MCP para Claude Code (o Cursor/Codex). Servidor de traza local + conector M365.",
+  "mcpServers": {
+    "traza-humanos-exp": {
+      "//": "Servidor local: expone obtener_traza(source). Requiere: pip install \"mcp[cli]\"",
+      "command": "python",
+      "args": ["mcp_trace_server.py"]
+    },
+    "microsoft-365": {
+      "//": "PLACEHOLDER: reemplaza por el MCP de Microsoft Graph/Viva APROBADO por tu organización.",
+      "//scopes": "Solo lectura, mínimo privilegio: Calendars.Read, Mail.Read (metadatos), Reports.Read.All segun licencia.",
+      "//ejemplo": "Un servidor MCP de M365/Graph (npx ...) con consentimiento explícito y revocable.",
+      "command": "npx",
+      "args": ["-y", "<servidor-mcp-de-microsoft-365-aprobado>"],
+      "env": { "MS365_READONLY": "true" }
+    }
+  }
+}

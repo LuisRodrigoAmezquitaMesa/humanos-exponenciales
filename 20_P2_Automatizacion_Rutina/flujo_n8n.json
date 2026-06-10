@@ -1,0 +1,118 @@
+{
+  "name": "Humanos Exponenciales - Rutina semanal (A-B-C)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [ { "field": "weeks", "weeksInterval": 1 } ] }
+      },
+      "id": "trigger-semanal",
+      "name": "Cada semana",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [ 0, 300 ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "prompt_a", "type": "string", "value": "PEGA AQUÍ el contenido de 00_Motor/prompts/prompt_A_inventario_asis.md + la plantilla ficha_proceso_SURA.md" },
+            { "id": "a2", "name": "prompt_b", "type": "string", "value": "PEGA AQUÍ prompt_B_diagnostico.md + metodos_tiempos/rubricas.md" },
+            { "id": "a3", "name": "prompt_c", "type": "string", "value": "PEGA AQUÍ prompt_C_ruteo_bateria.md + rubricas.md + plantillas bateria/caso_de_uso" },
+            { "id": "a4", "name": "entrada", "type": "string", "value": "Datos del proceso + traza digital (ver entrada_ejemplo.json). En producción, lo entrega P4 (Graph/Viva)." }
+          ]
+        },
+        "options": {}
+      },
+      "id": "config",
+      "name": "Config (prompts + traza)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [ 240, 300 ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [ { "name": "anthropic-version", "value": "2023-06-01" } ] },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'claude-opus-4-8', max_tokens: 16000, thinking: { type: 'adaptive' }, output_config: { effort: 'high' }, system: $('Config (prompts + traza)').item.json.prompt_a, messages: [ { role: 'user', content: $('Config (prompts + traza)').item.json.entrada } ] }) }}",
+        "options": {}
+      },
+      "id": "prompt-a",
+      "name": "Prompt A - Inventario",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [ 520, 300 ],
+      "credentials": { "httpHeaderAuth": { "id": "REEMPLAZAR", "name": "Anthropic x-api-key" } }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [ { "name": "anthropic-version", "value": "2023-06-01" } ] },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'claude-opus-4-8', max_tokens: 16000, thinking: { type: 'adaptive' }, output_config: { effort: 'high' }, system: $('Config (prompts + traza)').item.json.prompt_b, messages: [ { role: 'user', content: $('Prompt A - Inventario').item.json.content.filter(b => b.type === 'text').map(b => b.text).join('') } ] }) }}",
+        "options": {}
+      },
+      "id": "prompt-b",
+      "name": "Prompt B - Diagnostico",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [ 800, 300 ],
+      "credentials": { "httpHeaderAuth": { "id": "REEMPLAZAR", "name": "Anthropic x-api-key" } }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [ { "name": "anthropic-version", "value": "2023-06-01" } ] },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'claude-opus-4-8', max_tokens: 16000, thinking: { type: 'adaptive' }, output_config: { effort: 'high' }, system: $('Config (prompts + traza)').item.json.prompt_c, messages: [ { role: 'user', content: $('Prompt B - Diagnostico').item.json.content.filter(b => b.type === 'text').map(b => b.text).join('') } ] }) }}",
+        "options": {}
+      },
+      "id": "prompt-c",
+      "name": "Prompt C - Ruteo y bateria",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [ 1080, 300 ],
+      "credentials": { "httpHeaderAuth": { "id": "REEMPLAZAR", "name": "Anthropic x-api-key" } }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "r1", "name": "diagnostico_md", "type": "string", "value": "={{ $json.content.filter(b => b.type === 'text').map(b => b.text).join('') }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "resultado",
+      "name": "Resultado (Markdown)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [ 1360, 300 ]
+    }
+  ],
+  "connections": {
+    "Cada semana": { "main": [ [ { "node": "Config (prompts + traza)", "type": "main", "index": 0 } ] ] },
+    "Config (prompts + traza)": { "main": [ [ { "node": "Prompt A - Inventario", "type": "main", "index": 0 } ] ] },
+    "Prompt A - Inventario": { "main": [ [ { "node": "Prompt B - Diagnostico", "type": "main", "index": 0 } ] ] },
+    "Prompt B - Diagnostico": { "main": [ [ { "node": "Prompt C - Ruteo y bateria", "type": "main", "index": 0 } ] ] },
+    "Prompt C - Ruteo y bateria": { "main": [ [ { "node": "Resultado (Markdown)", "type": "main", "index": 0 } ] ] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}
