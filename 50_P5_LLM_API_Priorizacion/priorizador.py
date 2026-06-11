@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""P5 — Prioriza casos de uso de IA: impacto x facilidad contra los criterios SURA.
+"""P5 — Prioriza casos de uso de IA: impacto x facilidad contra los criterios de negocio.
 
 Capa 5 de Humanos Exponenciales: toma los casos de uso que produce el motor (P1/P2) y los
-ordena de forma reproducible para alimentar la priorización 2027 del Indicador IA.
+ordena de forma reproducible para alimentar la priorización del portafolio de casos de uso.
 
 Dos motores:
   --engine local   (def.): rúbrica DETERMINISTA en Python. Sin red, verificable, reproducible.
   --engine openai        : el LLM puntúa con salida estructurada (curso OpenAI API). Requiere OPENAI_API_KEY.
 
-Las 5 dimensiones SURA: eficiencia_operativa · reduccion_gasto · servicio · cumplimiento_normativo · talento.
+Las 5 dimensiones de negocio: eficiencia_operativa · reduccion_gasto · servicio · cumplimiento_normativo · talento.
 Cuadrante = impacto (Alto/Bajo) x facilidad (Fácil/Complejo).
 
 Uso:
@@ -78,7 +78,7 @@ def priorizar_local(casos: list[dict]) -> list[dict]:
             "score_total": total,
             "cuadrante": _cuadrante(imp, fac),
             "justificacion": (
-                f"{len([d for d in c.get('dimensiones', []) if d in DIMENSIONES])} dimensión(es) SURA, "
+                f"{len([d for d in c.get('dimensiones', []) if d in DIMENSIONES])} dimensión(es) de negocio, "
                 f"ahorro {c.get('ahorro_h_mes', 0)} h/mes, complejidad {c.get('complejidad', 'Medio')}"
                 + (", herramienta disponible" if c.get("herramienta_disponible") else "")
             ),
@@ -140,7 +140,7 @@ def priorizar_openai(casos: list[dict], model: str, api_key: str) -> list[dict]:
         "additionalProperties": False,
     }
     system = (
-        "Eres un priorizador de casos de uso de IA para SURA. Puntúa cada caso 0-100 en IMPACTO "
+        "Eres un priorizador de casos de uso de IA para una organización. Puntúa cada caso 0-100 en IMPACTO "
         "(según las 5 dimensiones: eficiencia operativa, reducción del gasto, servicio, cumplimiento "
         "normativo, talento; y la magnitud del ahorro en h/mes) y en FACILIDAD (complejidad, datos "
         "disponibles, herramienta ya licenciada, nivel de evolución actual). score_total = impacto*0.6 + "
@@ -170,8 +170,8 @@ def a_markdown(ranking: list[dict], proceso: str, engine: str) -> str:
     )
     return (
         f"# Priorización de casos de uso — {proceso}\n\n"
-        f"> Motor: `{engine}` · impacto × facilidad contra las 5 dimensiones SURA. "
-        "Insumo de priorización 2027 (Indicador IA).\n\n"
+        f"> Motor: `{engine}` · impacto × facilidad contra las 5 dimensiones de negocio. "
+        "Insumo para priorizar el portafolio de casos de uso.\n\n"
         "| # | Caso | Impacto | Facilidad | Total | Cuadrante | Justificación |\n"
         "|---|---|---|---|---|---|---|\n" + filas + "\n"
     )

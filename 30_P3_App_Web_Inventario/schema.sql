@@ -57,7 +57,7 @@ create table if not exists tasks (
   salvaguarda         text                                                                                -- §8 (si va a tecnología)
 );
 
--- ---------- Batería de indicadores (E1) -------------------------------------
+-- ---------- Batería de indicadores (salida del Prompt C) -------------------------------------
 create table if not exists indicators (
   id            uuid primary key default gen_random_uuid(),
   process_id    uuid not null references processes(id) on delete cascade,
@@ -84,14 +84,14 @@ create table if not exists measurements (
   momento       text not null check (momento in ('antes','despues'))
 );
 
--- ---------- Casos de uso (E2; priorizados por P5) ---------------------------
+-- ---------- Casos de uso (priorizados por P5) ---------------------------
 create table if not exists use_cases (
   id              uuid primary key default gen_random_uuid(),
   process_id      uuid not null references processes(id) on delete cascade,
   nombre          text not null,
   problema        text,
   solucion        text,
-  dimension_impacto text,                         -- 1 de las 5 dimensiones SURA
+  dimension_impacto text,                         -- 1 de las 5 dimensiones de negocio
   ahorro_h_mes    numeric,
   ahorro_cop_mes  numeric,
   ruteo           text,

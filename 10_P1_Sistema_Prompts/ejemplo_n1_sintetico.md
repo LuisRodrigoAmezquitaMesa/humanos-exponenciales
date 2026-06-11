@@ -1,8 +1,8 @@
 # Ejemplo n=1 (sintético) — la cadena A → B → C de punta a punta
 
 > ⚠️ **Datos sintéticos.** Jornada inventada de un "coordinador" para **demostrar** que la cadena produce
-> salidas coherentes y cuantificadas. No contiene información personal real. Para el uso interno (E1/E2),
-> repetir con tu export real de Viva/Graph. Supuestos globales: **FV = 1.0**, **suplementos = 15%**,
+> salidas coherentes y cuantificadas. No contiene información personal real. Para tu caso real,
+> repite con tu propia traza digital (ver `../00_Motor/GUIA_DE_INSUMOS.md`). Supuestos globales: **FV = 1.0**, **suplementos = 15%**,
 > **costo hora = [SUPUESTO: $40.000 COP/h]**, mes = 22 días hábiles.
 
 ---
@@ -30,7 +30,7 @@ tareas:
   - { id: T-08, nombre: "Re-digitar datos entre Excel y sistema", entrada: {que: datos, proveedor: Excel, estructura: estructurada}, salida: {que: registros en sistema, cliente: sistema}, aplicativo: Excel+Sistema, frecuencia: semanal, volumen_mes: 4, tiempo_observado_min: 50 }
   - { id: T-09, nombre: "Generar reporte de control que nadie consume", entrada: {que: datos, proveedor: sistema, estructura: estructurada}, salida: {que: reporte, cliente: "[nadie]"}, aplicativo: Excel, frecuencia: semanal, volumen_mes: 4, tiempo_observado_min: 40 }
 supuestos: ["volúmenes estimados de la traza", "perfil del cargo no disponible → should-be supuesto en B"]
-faltantes: ["perfil del cargo / ficha Bizagi"]
+faltantes: ["perfil del cargo / descripción de funciones"]
 ```
 
 ---
@@ -127,7 +127,7 @@ la IA solo de apoyo. Ninguna tarea aumenta el ritmo exigido — la meta es **men
 > **supuestos del piloto** a validar con el antes/después real (la percepción engaña — METR 2025). Detalle:
 > [`../80_Informacion_Base/Estado_del_Arte_Adopcion_IA/aplicacion_evidencia.md`](../80_Informacion_Base/Estado_del_Arte_Adopcion_IA/aplicacion_evidencia.md).
 
-### Parte 2 — Batería de indicadores SURA (≤5, etiquetada persona/agente)
+### Parte 2 — Batería de indicadores (≤5, etiquetada persona/agente)
 
 | ID | Nombre | Fórmula | Unidad | Frec. | Línea base | Meta | Fuente | **Ejecuta** | Tipo |
 |---|---|---|---|---|---|---|---|---|---|
@@ -140,12 +140,12 @@ la IA solo de apoyo. Ninguna tarea aumenta el ritmo exigido — la meta es **men
 **Lectura persona vs. agente:** IND-01 mide trabajo **humano** (criterio/liderazgo) → ahí NO se aplica IA, se
 **potencia**. IND-02..05 miden lo ejecutado por **agente/tecnología** → ahí sí aplica IA/automatización.
 
-### Parte 3 — Caso de uso (formato MAC, provisional) — el de mayor impacto
+### Parte 3 — Caso de uso (plantilla estándar) — el de mayor impacto
 
 | Campo | Valor |
 |---|---|
 | Nombre | Asistente de IA para triage y respuesta de correo |
-| Proceso de origen (E1) | Jornada de coordinación (n=1) |
+| Proceso de origen (análisis A→B→C) | Jornada de coordinación (n=1) |
 | Tarea que ataca | T-01 (cuello de botella, 25.3 h/mes) |
 | Ruteo | IA · **Herramienta:** Copilot 365 (Outlook) |
 
@@ -159,7 +159,7 @@ solo valida y decide.
 
 **Impacto esperado (compromiso):**
 
-| Dimensión SURA | Impacto | Indicador |
+| Dimensión de negocio | Impacto | Indicador |
 |---|---|---|
 | Eficiencia operativa | **12.65 h/mes** liberadas (50% de 25.3 h) | IND-02 |
 | Talento (experiencia/productividad) | menos carga repetitiva; +tiempo de liderazgo | IND-01 |
@@ -171,10 +171,10 @@ solo valida y decide.
 
 ## ✅ Verificación del DoD de P1
 - [x] 3 prompts encadenados por contrato YAML (A→B→C) sin pérdida de información.
-- [x] Salidas en esquema SURA (ficha, batería, caso de uso).
+- [x] Salidas en esquema estándar (ficha, batería, caso de uso).
 - [x] ≥1 indicador **persona** (IND-01) y ≥1 **agente** (IND-02..05).
 - [x] Ahorro **cuantificado** con supuestos explícitos (≈40 h/mes).
 - [x] ECRS aplicado antes de rutear (T-09 eliminado, no automatizado).
 - [x] Pertinencia psicosocial evaluada (§8): candidatura de bienestar por tarea + salvaguardas; gate "no automatizar" considerado.
 - [x] Estimaciones trianguladas contra evidencia (rangos de RCT) y marcadas como supuestos a validar.
-- [ ] Repetir con **export real de Viva/Graph** del usuario (paso interno SURA, fuera de la demo pública).
+- [ ] Repetir con la **traza digital real** del usuario (paso privado, fuera de la demo pública).

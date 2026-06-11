@@ -22,21 +22,21 @@ ranking accionable y reproducible.
 |---|---|
 | OpenAI API (structured outputs) | **Azure OpenAI Service** |
 | Endpoint propio | **Copilot Studio** (acción de priorización) |
-| Rúbrica en el prompt | Prompt corporativo + base de criterios SURA |
+| Rúbrica en el prompt | Prompt corporativo + base de criterios de negocio |
 
 ## Privacidad
 - Se priorizan **casos de uso** (descripciones de proceso), no datos personales. Dato individual privado.
 
 ## Cómo se conecta con las otras capas
 - **Consume** la salida de C (`../00_Motor/`) y de la app P3 (`use_cases`).
-- **Devuelve** el ranking a P3 (para ordenar el dashboard) y al charter SURA (insumo de priorización 2027).
+- **Devuelve** el ranking a P3 (para ordenar el dashboard) y al plan de adopción de la organización.
 
 ## Artefactos de esta carpeta
 | Archivo | Qué es |
 |---|---|
-| [`priorizador.py`](priorizador.py) | Prioriza casos por **impacto × facilidad** (5 dimensiones SURA). `--engine local` (determinista, verificable) y `--engine openai` (salida estructurada; curso OpenAI API). Sin dependencias. |
+| [`priorizador.py`](priorizador.py) | Prioriza casos por **impacto × facilidad** (5 dimensiones de negocio). `--engine local` (determinista, verificable) y `--engine openai` (salida estructurada; curso OpenAI API). Sin dependencias. |
 | [`casos_ejemplo.json`](casos_ejemplo.json) | 4 casos de uso del ejemplo n=1 (T-01, T-02, T-03, T-08) con sus dimensiones y datos de facilidad. |
-| [`guia_presentacion.md`](guia_presentacion.md) | La **guía para presentar el proyecto en la empresa** (aterrizada al Indicador IA). |
+| [`guia_presentacion.md`](guia_presentacion.md) | La **guía para presentar el proyecto en tu empresa** (pitch + estructura). |
 | [`espejo_azure_openai.md`](espejo_azure_openai.md) | Cómo se traduce a **Azure OpenAI / Copilot Studio** para producción interna. |
 
 ### Verificado (engine local)

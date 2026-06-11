@@ -21,7 +21,7 @@ class TestMotorArchivos(unittest.TestCase):
             "00_Motor/prompts/prompt_B_diagnostico.md",
             "00_Motor/prompts/prompt_C_ruteo_bateria.md",
             "00_Motor/metodos_tiempos/rubricas.md",
-            "00_Motor/plantillas/ficha_proceso_SURA.md",
+            "00_Motor/plantillas/ficha_proceso.md",
             "00_Motor/plantillas/registro_actividad.md",
         ]:
             self.assertTrue(os.path.exists(os.path.join(ROOT, p)), f"falta {p}")
@@ -42,7 +42,7 @@ class TestCadenaPasoA(unittest.TestCase):
 
     def test_system_incluye_prompt_y_plantilla(self):
         self.assertIn("PROMPT A", self.system)
-        self.assertIn("ficha_proceso_SURA", self.system)
+        self.assertIn("ficha_proceso.md", self.system)
 
     def test_contrato_a_exporta_tiempo_observado(self):
         # A debe pedir tiempo_observado_min (B solo recibe el YAML de A; sin esto pierde las duraciones).

@@ -15,7 +15,7 @@
       "parameters": {
         "assignments": {
           "assignments": [
-            { "id": "a1", "name": "prompt_a", "type": "string", "value": "PEGA AQUÍ el contenido de 00_Motor/prompts/prompt_A_inventario_asis.md + la plantilla ficha_proceso_SURA.md" },
+            { "id": "a1", "name": "prompt_a", "type": "string", "value": "PEGA AQUÍ el contenido de 00_Motor/prompts/prompt_A_inventario_asis.md + la plantilla ficha_proceso.md" },
             { "id": "a2", "name": "prompt_b", "type": "string", "value": "PEGA AQUÍ prompt_B_diagnostico.md + metodos_tiempos/rubricas.md" },
             { "id": "a3", "name": "prompt_c", "type": "string", "value": "PEGA AQUÍ prompt_C_ruteo_bateria.md + rubricas.md + plantillas bateria/caso_de_uso" },
             { "id": "a4", "name": "entrada", "type": "string", "value": "Datos del proceso + traza digital (ver entrada_ejemplo.json). En producción, lo entrega P4 (Graph/Viva)." }

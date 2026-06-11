@@ -19,12 +19,12 @@ dimensiones de negocio), con salida estructurada, y una guía para presentarlo i
 - **Impacto:** suma ponderada de las 5 dimensiones (eficiencia operativa, reducción del gasto, servicio,
   cumplimiento normativo, talento) + magnitud del ahorro (h/mes, $/mes).
 - **Facilidad:** complejidad técnica, disponibilidad de datos, nivel de evolución actual, capacidad del equipo
-  (insumo Pulso Digital), gobierno/privacidad.
+  (capacidad digital real del equipo), gobierno/privacidad.
 - **Cuadrante:** impacto Alto/Bajo × facilidad Fácil/Complejo → matriz 2×2.
 
 ## Pasos de implementación
 1. **Definir el esquema de salida** (JSON Schema) y usar *structured outputs* del API.
-2. **Escribir el system prompt** con la rúbrica (reusar criterios de `../00_Motor/plantillas/caso_de_uso_MAC.md` §Priorización).
+2. **Escribir el system prompt** con la rúbrica (reusar criterios de `../00_Motor/plantillas/caso_de_uso.md` §Priorización).
 3. **Endpoint** (función serverless o script): recibe casos → llama al LLM → valida el JSON → devuelve ranking.
 4. **Integración:** leer `use_cases` de Supabase (P3); escribir el `score`/`cuadrante` de vuelta.
 5. **Guía de presentación:** plantilla de pitch interno (problema → método → casos priorizados → impacto cuantificado → siguiente paso 2027).
@@ -41,5 +41,5 @@ dimensiones de negocio), con salida estructurada, y una guía para presentarlo i
 - [ ] Endpoint/demo pública + descripción del problema.
 
 ## Gaps / supuestos
-- Pesos de las 5 dimensiones: usar los criterios SURA cuando se formalicen; mientras tanto, pesos por defecto documentados.
-- Capacidad del equipo (Pulso Digital): si no hay dato, marcar como supuesto.
+- Pesos de las 5 dimensiones: usar los criterios de negocio cuando se formalicen; mientras tanto, pesos por defecto documentados.
+- Capacidad digital del equipo: si no hay dato, marcar como supuesto.

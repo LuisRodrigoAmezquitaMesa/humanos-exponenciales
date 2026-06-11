@@ -1,7 +1,7 @@
 # Rúbricas de Métodos y Tiempos — el núcleo de ingeniería del motor
 
 > Fuente de verdad de los criterios de análisis. Las usan los **Prompts A, B y C** (`../prompts/`).
-> No negociables (ver `CLAUDE.md` › Fundamentos de ingeniería). Versionar cambios aquí, no en los prompts.
+> No negociables: son los fundamentos de ingeniería del método. Versionar cambios aquí, no en los prompts.
 > Idioma de trabajo: español. Toda estimación de impacto debe quedar **cuantificada** (tiempo/ahorro).
 
 Índice:
@@ -78,9 +78,9 @@ Tiempo normal (TN)   = Tiempo observado promedio (TO) × Factor de valoración (
 ```
 
 - **TO (tiempo observado):** promedio de la duración por tarea en la traza.
-  - *Viva/Graph (medición):* duración de reuniones (calendario), tiempo en correo (bloques de focus/colaboración), chats.
-  - *Registro guiado (estructura + confirmación):* la persona aporta tareas y entregables; los **tiempos los propone el sistema desde Viva** y la persona los **confirma/ajusta**. Lo que venga de autoreporte se marca `[SUPUESTO]` y se **triangula** con la traza (la percepción engaña — METR 2025).
-  - *Fuente futura:* task mining (Power Automate), cuando esté disponible.
+  - *Traza digital (medición):* duración de reuniones (calendario), tiempo en correo, chats. En Microsoft 365 sale de Viva Insights/Graph; en Google Workspace, de Time Insights/Takeout; en cualquier ecosistema, de apps de registro de tiempo (ver `../GUIA_DE_INSUMOS.md`).
+  - *Registro guiado (estructura + confirmación):* la persona aporta tareas y entregables; los **tiempos los propone el sistema desde la traza** y la persona los **confirma/ajusta**. Lo que venga de autoreporte se marca `[SUPUESTO]` y se **triangula** con la traza (la percepción engaña — METR 2025).
+  - *Fuente futura:* task mining (captura automática a nivel de clic), cuando esté disponible.
 - **FV (factor de valoración):** ajuste por ritmo. Por defecto **1.0** (traza digital ≈ ritmo real). Documentar si se cambia.
 - **Suplementos:** holguras por interrupción/fatiga/cambio de contexto. Por defecto **15%** (trabajo de conocimiento con multitarea). Documentar la base.
 
@@ -118,7 +118,7 @@ Cada tarea sobreviviente de ECRS se rutea a **un** destino según 4 ejes. Evalua
 | **IA** (clasificación/NLP/generación) | Entrada **no estructurada** (texto libre) **o** variabilidad media, con juicio Bajo-Medio. | 40–70% |
 | **Hiperautomatización** (IA + automatización orquestadas) | Volumen Alto + Entrada no estructurada + varios sistemas + juicio Bajo-Medio. | 60–85% |
 
-Salida esperada por tarea: `ruteo ∈ {Humano, Automatización, IA, Hiperautomatización}` + `%reducción` + herramienta candidata (priorizar stack SURA: Power Automate, Power Apps, Copilot/Copilot Studio, Power BI; ver `60_Indicador_IA/Guia_agentes_digitales.md`).
+Salida esperada por tarea: `ruteo ∈ {Humano, Automatización, IA, Hiperautomatización}` + `%reducción` + herramienta candidata (priorizar lo ya licenciado en tu organización: en Microsoft 365, Power Automate, Power Apps, Copilot/Copilot Studio, Power BI; en otros ecosistemas, sus equivalentes como Zapier/Make/n8n, AppSheet o Looker).
 
 > **Copilot no es la única herramienta.** Elegir según el caso; documentar el porqué.
 
@@ -131,7 +131,7 @@ Salida esperada por tarea: `ruteo ∈ {Humano, Automatización, IA, Hiperautomat
 
 ## 6. Nivel de evolución tecnológica (0–4)
 
-Diagnóstico del estado actual de cada actividad/proceso (alistamiento para IA). Alinea con el agente **Analista de Procesos para IA**.
+Diagnóstico del estado actual de cada actividad/proceso (qué tan lista está para IA).
 
 | Nivel | Nombre | Descripción |
 |---|---|---|
@@ -155,7 +155,7 @@ Variación = % tiempo real en categoría − % tiempo should-be en categoría
 
 - Categorías sugeridas: VA, NVA-N, NVA (sección 1) y/o tipos de actividad propios del rol.
 - Lectura: una variación positiva grande en NVA/NVA-N señala la mayor palanca de productividad.
-- **Gap actual:** si no hay perfil del cargo documentado, generarlo con el agente **Diseñador de Procesos** o declarar el should-be como supuesto y marcarlo.
+- **Gap habitual:** si no hay perfil del cargo documentado, redáctalo (funciones del rol y % de tiempo esperado por categoría) o declara el should-be como supuesto y márcalo.
 
 Salida esperada: tabla `categoría | %real | %should-be | variación` + lectura de 2–3 líneas.
 
@@ -163,8 +163,8 @@ Salida esperada: tabla `categoría | %real | %should-be | variación` + lectura 
 
 ## 8. Pertinencia psicosocial (bienestar) — filtro antes del ruteo
 
-Fuente: [`90_Psicosocial/02_Bloque_demandas_cuantitativas_automatizacion_IA.md`](../../90_Psicosocial/02_Bloque_demandas_cuantitativas_automatizacion_IA.md)
-(derivado de la batería de riesgo psicosocial). Principio: **no se automatiza para exigir más; se automatiza
+Fuente: la dimensión de **demandas cuantitativas** de los instrumentos estándar de riesgo psicosocial
+(¿el volumen de trabajo cabe en el tiempo disponible?). Principio: **no se automatiza para exigir más; se automatiza
 para descargar y reducir riesgo.** Conecta con el +1 de Lean (talento subutilizado) y con "crecer a las personas".
 
 Por cada tarea con sobrecarga, leer las **demandas cuantitativas** (ritmo acelerado, pausas limitadas,

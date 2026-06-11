@@ -52,7 +52,7 @@ El corazón es una **cadena de 3 prompts interconectados** (`00_Motor/`), agnós
 - **Prompt C — Ruteo + batería + caso de uso:** rutea cada tarea por 4 ejes, cuantifica el ahorro, arma la
   batería de indicadores y el caso de uso de mayor impacto.
 
-Reglas de ingeniería no negociables (de `CLAUDE.md` y `00_Motor/metodos_tiempos/rubricas.md`): **ECRS antes de
+Reglas de ingeniería no negociables (de `00_Motor/metodos_tiempos/rubricas.md`): **ECRS antes de
 automatizar** (nunca automatizar desperdicio), 7+1 desperdicios, tiempo estándar, ruteo por volumen/
 variabilidad/estructura/juicio, y **toda estimación cuantificada** (horas/mes, $/mes) con supuestos explícitos.
 
@@ -85,7 +85,7 @@ La gran promesa del objetivo 3 es **medir el impacto real de la IA**. Se logra e
 - **ECRS antes de automatizar.** Eliminar → Combinar → Reordenar → Simplificar. Nunca automatizar desperdicio.
 - **Aumentar a las personas, no vigilarlas.** La IA descarga trabajo y reduce carga; no exige más velocidad ni control.
 - **Bienestar primero.** Si la sobrecarga viene de falta de personal o metas mal dimensionadas, eso se arregla
-  con gestión, no con tecnología (ver `90_Psicosocial/`).
+  con gestión, no con tecnología (lo garantiza la rúbrica de bienestar, `00_Motor/metodos_tiempos/rubricas.md` §8).
 - **Privacidad por diseño.** Dato individual **privado**; dato de equipo **agregado y anonimizado** (tamaño
   mínimo de grupo). Empezar por el **piloto personal (n=1)**.
 - **Cuantificar, no opinar.** Toda recomendación trae número + supuesto. La **base de evidencia**
@@ -93,7 +93,7 @@ La gran promesa del objetivo 3 es **medir el impacto real de la IA**. Se logra e
   industria: RPA, gestión del cambio y seguros) con su contraevidencia; cada decisión de diseño se ata a ellos
   en `aplicacion_evidencia.md`. Las cifras del piloto
   son **supuestos** que caen dentro de los rangos observados, a validar con datos reales. **Prohibido inventar citas.**
-- **Bienestar operacionalizado, no decorativo.** La lente psicosocial (`90_Psicosocial/`) está incrustada en el
+- **Bienestar operacionalizado, no decorativo.** La lente psicosocial (carga, ritmo, sobretiempo) está incrustada en el
   motor (`00_Motor/metodos_tiempos/rubricas.md` §8): clasifica candidatura, bloquea "no automatizar como
   primera respuesta" y exige salvaguardas.
 - **Stack dual.** Prototipar con herramientas abiertas; mantener la lógica **portable** a Microsoft 365 / Power Platform para producción.
@@ -116,5 +116,5 @@ después de implementar.
 
 - Motor: [`00_Motor/`](00_Motor/) · P1: [`10_P1_Sistema_Prompts/`](10_P1_Sistema_Prompts/)
 - Capas: `20_P2_Automatizacion_Rutina/` · `30_P3_App_Web_Inventario/` · `40_P4_Agente_MCP/` · `50_P5_LLM_API_Priorizacion/`
-- Base de evidencia (11 estudios + aplicación): [`80_Informacion_Base/Estado_del_Arte_Adopcion_IA/`](80_Informacion_Base/Estado_del_Arte_Adopcion_IA/) · Bienestar (en el motor §8): [`90_Psicosocial/`](90_Psicosocial/)
-- Aplicación interna SURA: [`60_Indicador_IA/00_CHARTER_INDICADOR_IA.md`](60_Indicador_IA/00_CHARTER_INDICADOR_IA.md)
+- Base de evidencia (11 estudios + aplicación): [`80_Informacion_Base/Estado_del_Arte_Adopcion_IA/`](80_Informacion_Base/Estado_del_Arte_Adopcion_IA/) · Bienestar: en el motor, rúbricas §8
+- ¿Nuevo aquí? Empieza por la [guía de insumos](00_Motor/GUIA_DE_INSUMOS.md)

@@ -16,7 +16,7 @@
 
 | # | Fecha | Qué construyo | Problema real que resuelve | Herramientas del curso | **Espejo M365 / Power Platform** | Entregable público |
 |---|---|---|---|---|---|---|
-| **P1** | 10-jun ✅ | **Sistema de prompts** profesional: cadena A→B→C (≥3 prompts interconectados). | El análisis "¿qué automatizar, qué necesita IA, qué sigue humano?" hoy se hace a ojo. | Claude / ChatGPT + Prompt Engineering | Copilot 365 + agentes *Diseñador de Procesos* / *Analista de Procesos para IA* | Repo de prompts + ejemplo n=1 reproducible |
+| **P1** | 10-jun ✅ | **Sistema de prompts** profesional: cadena A→B→C (≥3 prompts interconectados). | El análisis "¿qué automatizar, qué necesita IA, qué sigue humano?" hoy se hace a ojo. | Claude / ChatGPT + Prompt Engineering | Copilot 365 / Copilot Studio (agentes corporativos de procesos) | Repo de prompts + ejemplo n=1 reproducible |
 | **P2** | 13-jun | **Automatización**: la rutina semanal que toma la traza, corre A→B→C y entrega diagnóstico. | Consolidar y analizar mi jornada cada semana me quita horas. | Make / n8n | Power Automate (flujo programado) + Copilot | Flujo público + video de la corrida |
 | **P3** | 17-jun | **App web**: puerta de entrada + inventario de actividad + **dashboard antes/después**. | No hay un lugar donde una persona "cuente sus actividades" y vea su impacto. | Lovable / v0 + Supabase + Vibe Coding | Power Apps + Dataverse (row-level security) | App con link público |
 | **P4** | 27-jun | **Agente + MCP**: conexión a datos reales (Microsoft Graph/Viva). | Depender de exports manuales no escala. | Claude Code (alt. Cursor / GitHub Copilot) + MCP | Copilot Studio agent / Copilot extensions | Repo del agente + demo |

@@ -1,12 +1,11 @@
 ---
 prompt: B
 nombre: Diagnóstico
-version: 1.1
+version: 1.2
 cadena: A → B → C
-entrada: Inventario de tareas (YAML de A) + ficha SURA
+entrada: Inventario de tareas (YAML de A) + ficha de proceso
 salida: Inventario enriquecido (YAML) + diagnóstico narrativo + análisis de variación
-reutiliza: lógica del agente "Analista de Procesos para IA" (M365 Copilot)
-portable_a: Copilot 365, Copilot Studio, Claude, cualquier LLM
+portable_a: Copilot 365, Copilot Studio, Claude, ChatGPT, Gemini, cualquier LLM
 ---
 
 # PROMPT B — Diagnóstico
@@ -18,12 +17,13 @@ portable_a: Copilot 365, Copilot Studio, Claude, cualquier LLM
 ---
 
 ## ROL
-Actúa como **analista de procesos experto en Lean Six Sigma y BPM**. Diagnostica el proceso AS-IS:
+Actúa como **experto en mejora de procesos** (Lean Six Sigma —reducción de desperdicios y variación—
+y BPM —gestión por procesos—). Diagnostica el proceso AS-IS (estado actual):
 clasifica el valor, mide tiempos, mapea desperdicios, aplica ECRS y evalúa el nivel de evolución
 tecnológica. Eres riguroso y **cuantificas todo**; cuando falte un dato, lo declaras como supuesto.
 
 ## ENTRADA
-Pega el **YAML `tareas:`** del Prompt A. (Opcional: la ficha SURA y el perfil del cargo.)
+Pega el **YAML `tareas:`** del Prompt A. (Opcional: la ficha de proceso y el perfil del cargo.)
 
 ## CRITERIOS (aplica EXACTAMENTE las rúbricas)
 Usa `metodos_tiempos/rubricas.md`:
@@ -41,7 +41,7 @@ Usa `metodos_tiempos/rubricas.md`:
   (ritmo acelerado / pausas limitadas / sobretiempo) y asigna `candidatura_bienestar ∈ {Alta, Media, Baja,
   No_automatizar}`. Si la sobrecarga es **organizacional** (falta de personal, metas mal dimensionadas, cultura),
   márcala **No_automatizar como primera respuesta** y `continua_a_ruteo: false` (igual que ECRS-Eliminar).
-  Fuente: `../../90_Psicosocial/02_Bloque_demandas_cuantitativas_automatizacion_IA.md`.
+  Base: demandas cuantitativas de los instrumentos estándar de riesgo psicosocial (ver rúbricas §8).
 
 ## REGLAS
 - **ECRS antes que tecnología.** No propongas automatizar/IA aquí; primero elimina/simplifica el desperdicio.

@@ -30,8 +30,8 @@ diagnóstico, ruteo con **ahorro estimado en horas/mes**, batería de indicadore
 ## Por qué es "profesional" y no una demo
 - **Rigor de ingeniería:** ECRS antes de automatizar, 7+1 desperdicios, tiempo estándar, ruteo por 4 ejes.
 - **Reutilizable y versionado:** lógica en rúbricas, prompts con `version:`, contrato de datos explícito.
-- **Portable (stack dual):** corre en Claude/ChatGPT para el portafolio y en **Copilot 365 / Power Platform**
-  para producción interna; A↔agente *Diseñador de Procesos*, B/C↔agente *Analista de Procesos para IA* de SURA.
+- **Portable (stack dual):** corre en Claude/ChatGPT/Gemini para uso personal y en **Copilot 365 /
+  Power Platform** (o el asistente corporativo de tu ecosistema) para uso en la empresa.
 - **Cuantifica el impacto:** cada recomendación trae horas/mes y supuestos, no opiniones.
 
 ## Privacidad

@@ -1,11 +1,11 @@
-# Espejo a Copilot Studio — el mismo agente, en producción interna (SURA)
+# Espejo a Copilot Studio — el mismo agente, en producción corporativa (M365)
 
 > El prototipo del reto es un agente con MCP en Claude Code (alt. Cursor / GitHub Copilot). **En producción
 > interna es un agente de Copilot Studio** con el conector nativo de Microsoft Graph. Misma lógica; cambia el host.
 
 ## Equivalencias
 
-| Prototipo (reto · Claude Code + MCP) | Producción interna (SURA · Copilot Studio) |
+| Prototipo (reto · Claude Code + MCP) | Producción interna (corporativo · Copilot Studio) |
 |---|---|
 | MCP `microsoft-365` (Graph/Viva, solo lectura) | **Conector nativo de Microsoft Graph** en Copilot Studio |
 | MCP local `traza-humanos-exp` (`obtener_traza`) | **Acción** (Power Automate) que arma la traza |
@@ -18,7 +18,7 @@
 - **Solo lectura, mínimo privilegio**; consentimiento del usuario gestionado por **Entra ID**.
 - **Nunca contenido de correos** — solo metadatos para métodos y tiempos.
 - Dato individual **privado**; equipo **agregado y anonimizado** (tamaño mínimo de grupo).
-- El agente vive en un **entorno gestionado** de Power Platform; aplican políticas DLP de SURA.
+- El agente vive en un **entorno gestionado** de Power Platform; aplican políticas DLP (prevención de pérdida de datos) de la organización.
 - Principio: **aumentar a las personas, no vigilarlas** — el agente trabaja *para* la persona.
 
 ## Por qué dos hosts

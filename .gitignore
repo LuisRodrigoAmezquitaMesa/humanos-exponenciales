@@ -20,17 +20,23 @@ venv/
 Thumbs.db
 
 # ----------------------------------------------------------------------------
-# REPO PÚBLICO: material interno SURA y contenido de terceros (NO publicar).
-# Estas carpetas viven solo en OneDrive; el repo público lleva la solución.
+# Material interno de la empresa y contenido de terceros (no se publica).
+# El repositorio lleva la solución genérica, replicable por cualquier persona/empresa.
 # ----------------------------------------------------------------------------
 60_Indicador_IA/
 90_Psicosocial/
-# Config local de Claude Code (rutas de esta máquina) y contexto interno del indicador
+# Configuración local del asistente (rutas de esta máquina) y contexto interno
 .claude/
 CLAUDE.md
-# Informacion_Base: interno SURA, EXCEPTO el estado del arte (investigación propia)
+# Informacion_Base: documentos internos, EXCEPTO la capa curada del estado del arte
 80_Informacion_Base/*
 !80_Informacion_Base/Estado_del_Arte_Adopcion_IA/
+# Investigación cruda por proveedor (insumo interno; la síntesis curada sí se publica)
+80_Informacion_Base/Estado_del_Arte_Adopcion_IA/ChatGPT/
+80_Informacion_Base/Estado_del_Arte_Adopcion_IA/Claude/
+80_Informacion_Base/Estado_del_Arte_Adopcion_IA/Copilot_Researcher/
+80_Informacion_Base/Estado_del_Arte_Adopcion_IA/Gemini/
+80_Informacion_Base/Estado_del_Arte_Adopcion_IA/Perplexity/
 # Reto_Platzi: solo el portafolio propio; las páginas guardadas son contenido de Platzi
 70_Reto_Platzi/*
 !70_Reto_Platzi/00_PORTAFOLIO_RETO.md

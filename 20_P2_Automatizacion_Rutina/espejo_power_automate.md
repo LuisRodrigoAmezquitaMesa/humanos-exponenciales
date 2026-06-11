@@ -1,4 +1,4 @@
-# Espejo a Power Automate — la misma rutina, en producción interna (SURA)
+# Espejo a Power Automate — la misma rutina, en producción corporativa (M365)
 
 > El prototipo del reto corre en n8n / runner local. **En producción interna la misma lógica vive en
 > Power Automate + Azure OpenAI/Copilot.** Cambia el motor de ejecución, no la lógica (stack dual).
@@ -21,10 +21,10 @@
 - **Credenciales:** la clave de la API se guarda como **conexión segura** / variable de entorno de la solución,
   nunca en el flujo en claro.
 - **Gobernanza:** el flujo vive en una **solución de Power Platform** (entorno gestionado); DLP aplica.
-- **Privacidad:** dato individual privado; al escalar a equipo, agregado y anonimizado (ver `../CLAUDE.md`).
-- **Validación humana:** el resultado se revisa antes de cargar la batería (E1) y el caso de uso (E2) en la APP.
+- **Privacidad:** dato individual privado; al escalar a equipo, agregado y anonimizado.
+- **Validación humana:** el resultado se revisa antes de usar la batería y el caso de uso en la organización.
 
 ## Por qué dos motores
 - **n8n / runner:** rápido para el prototipo y la demo pública (datos sintéticos), sin fricción de licencias.
-- **Power Automate:** producción dentro del ecosistema M365 de SURA, con gobierno, conectores nativos y
+- **Power Automate:** producción dentro del ecosistema M365 corporativo, con gobierno, conectores nativos y
   trazabilidad corporativa. La **lógica del motor (`00_Motor/`) es idéntica** en ambos.

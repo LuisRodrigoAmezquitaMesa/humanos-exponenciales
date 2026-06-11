@@ -5,7 +5,7 @@
 
 ## Equivalencias
 
-| Prototipo (reto · OpenAI API) | Producción interna (SURA) |
+| Prototipo (reto · OpenAI API) | Producción corporativa (M365/Azure) |
 |---|---|
 | `https://api.openai.com/v1/chat/completions` | **Azure OpenAI** (deployment del modelo en el tenant) |
 | `response_format: json_schema` (salida estructurada) | Structured outputs de Azure OpenAI (mismo esquema) |
@@ -21,7 +21,7 @@
 
 ## Gobierno
 - Se priorizan **casos de uso** (descripciones de proceso), no datos personales → dato individual privado.
-- En SURA, Azure OpenAI vive en el tenant (datos no salen); aplican DLP y el catálogo de modelos aprobados.
+- En un tenant corporativo, Azure OpenAI vive dentro de la organización (datos no salen); aplican DLP y el catálogo de modelos aprobados.
 
 ## Por qué dos endpoints
 - **OpenAI API:** rápido para el prototipo y para demostrar el curso de la ruta (versatilidad).

@@ -13,7 +13,7 @@
 ## Cómo aplica a Humanos Exponenciales
 - **Sustenta la §8 (Pertinencia psicosocial) del motor:** si la sobrecarga es organizacional → **No automatizar como primera respuesta**; toda automatización lleva **salvaguarda** y se mide por **reducción de carga**, no solo velocidad.
 - **Caso de uso (C):** cada caso declara cómo reduce presión/sobretiempo (no cómo exige más).
-- **Pulso Digital (E3):** dimensionar a la capacidad real para no inducir tecnoestrés.
+- **Capacidad digital del equipo:** dimensionar a la capacidad real para no inducir tecnoestrés.
 
 ## Cautelas
 - Correlacional (no causal) y autoreporte. Útil para el **diseño de salvaguardas**, no para cuantificar ahorro.

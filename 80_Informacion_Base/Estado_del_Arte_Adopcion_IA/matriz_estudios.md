@@ -7,7 +7,7 @@ traen el mismo estudio, una sola fila. Cómo se traduce a decisiones de diseño:
 - **Dim.**: 1 Tecnológico · 2 Ing. procesos · 3 Métodos y tiempos · 4 Psicológico · 5 Administrativo · 6 Productividad · 7 Gestión del tiempo.
 - **Tipo**: RCT · Cuasi-exp · Meta-análisis · Encuesta · Caso · Reporte industria · Teórico.
 - **Fiab.** (fiabilidad): A (revisado por pares / Tier-1) · M (institución sólida, no académica) · B (blog/opinión).
-- **Rel. proy.**: relevancia para el proyecto (Platzi multi-ecosistema y SURA/M365) — A / M / B.
+- **Rel. proy.**: relevancia para el proyecto (Platzi multi-ecosistema y aplicación corporativa M365) — A / M / B.
 - **Estado**: por leer · leído · citado.
 
 > Regla del proyecto: **prohibido inventar citas o cifras.** Las cifras de abajo provienen de las fuentes enlazadas.

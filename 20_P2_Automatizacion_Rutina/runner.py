@@ -59,19 +59,19 @@ def leer(p: Path) -> str:
 def construir_paso_a(entrada: dict) -> tuple[str, str]:
     """Devuelve (system, user) para el Prompt A. Sustituye los {{placeholders}} con los datos."""
     prompt_a = leer(PROMPTS / "prompt_A_inventario_asis.md")
-    ficha = leer(PLANTILLAS / "ficha_proceso_SURA.md")
+    ficha = leer(PLANTILLAS / "ficha_proceso.md")
 
     perfil = entrada.get("perfil_cargo") or "NO disponible"
     reemplazos = {
         "{{NOMBRE_DEL_PROCESO}}": entrada.get("proceso", "Proceso"),
         "{{n=1 personal | proceso de equipo}}": entrada.get("alcance", "n=1 personal"),
-        "{{traza: Viva/Graph | registro guiado | descripción libre}}": entrada.get("fuente_traza", "descripción"),
-        "{{perfil del cargo / ficha Bizagi | NO disponible}}": perfil,
+        "{{traza digital | registro guiado | descripción del proceso}}": entrada.get("fuente_traza", "descripción"),
+        "{{perfil del cargo / descripción de funciones | NO disponible}}": perfil,
     }
     for k, v in reemplazos.items():
         prompt_a = prompt_a.replace(k, str(v))
 
-    system = prompt_a + "\n\n---\n## PLANTILLA — ficha_proceso_SURA.md (rellénala en la Parte 1)\n\n" + ficha
+    system = prompt_a + "\n\n---\n## PLANTILLA — ficha_proceso.md (rellénala en la Parte 1)\n\n" + ficha
 
     par = entrada.get("parametros", {})
     user = (
@@ -99,13 +99,13 @@ def construir_paso_b(salida_a: str) -> tuple[str, str]:
 def construir_paso_c(salida_b: str) -> tuple[str, str]:
     prompt_c = leer(PROMPTS / "prompt_C_ruteo_bateria.md")
     rubricas = leer(RUBRICAS)
-    bateria = leer(PLANTILLAS / "bateria_indicadores_SURA.md")
-    caso = leer(PLANTILLAS / "caso_de_uso_MAC.md")
+    bateria = leer(PLANTILLAS / "bateria_indicadores.md")
+    caso = leer(PLANTILLAS / "caso_de_uso.md")
     system = (
         prompt_c
         + "\n\n---\n## RÚBRICAS DE INGENIERÍA (aplícalas exactamente)\n\n" + rubricas
         + "\n\n---\n## PLANTILLA — batería de indicadores\n\n" + bateria
-        + "\n\n---\n## PLANTILLA — caso de uso (formato MAC, provisional)\n\n" + caso
+        + "\n\n---\n## PLANTILLA — caso de uso (plantilla estándar)\n\n" + caso
     )
     user = "Salida del Prompt B (diagnóstico + YAML enriquecido). Usa el YAML enriquecido como entrada:\n\n" + salida_b
     return system, user
@@ -231,7 +231,7 @@ def main() -> None:
         f"# Diagnóstico de métodos y tiempos — {entrada.get('proceso')}\n\n"
         f"> Generado por la rutina semanal (P2) el {date.today().isoformat()} · modelo `{args.model}` · "
         f"fuente: {entrada.get('fuente_traza')}.\n"
-        "> Validación humana obligatoria antes de cargar en la APP del Indicador IA.\n\n"
+        "> Validación humana obligatoria antes de usar el resultado en tu organización.\n\n"
         "## A — Inventario AS-IS\n\n" + out_a + "\n\n"
         "## B — Diagnóstico\n\n" + out_b + "\n\n"
         "## C — Ruteo + batería de indicadores + caso de uso\n\n" + out_c + "\n"

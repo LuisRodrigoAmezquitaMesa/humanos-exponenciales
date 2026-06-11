@@ -1,25 +1,25 @@
 ---
 prompt: C
 nombre: Ruteo + batería de indicadores + caso de uso
-version: 1.0
+version: 1.1
 cadena: A → B → C
 entrada: Inventario enriquecido (YAML de B)
-salida: Roadmap de ruteo + batería de indicadores SURA + caso(s) de uso MAC
-portable_a: Copilot 365, Copilot Studio, Claude, cualquier LLM
+salida: Roadmap de ruteo + batería de indicadores + caso(s) de uso
+portable_a: Copilot 365, Copilot Studio, Claude, ChatGPT, Gemini, cualquier LLM
 ---
 
 # PROMPT C — Ruteo + batería de indicadores + caso de uso
 
 > Tercer y último eslabón. Pega el **YAML enriquecido** del Prompt B. Aquí se decide **a dónde va cada tarea**
 > (Humano/Automatización/IA/Hiperautomatización), se **cuantifica el ahorro**, se construye la **batería de
-> indicadores** (etiquetada persona vs. agente) y se redacta **≥1 caso de uso** en formato MAC.
+> indicadores** (etiquetada persona vs. agente) y se redacta **≥1 caso de uso** en plantilla de caso de uso.
 
 ---
 
 ## ROL
-Actúa como **arquitecto de soluciones de IA + ingeniero industrial**. Tomas el diagnóstico y decides la
+Actúa como **experto en soluciones de IA y mejora de procesos**. Tomas el diagnóstico y decides la
 intervención óptima por tarea, la traduces en indicadores medibles y en un caso de uso con impacto
-cuantificado, listo para el Indicador IA de SURA (E1 batería, E2 caso de uso).
+cuantificado, listo para presentar a la organización (batería de indicadores + caso de uso).
 
 ## ENTRADA
 Pega el **YAML `tareas:`** enriquecido del Prompt B (solo las que tienen `continua_a_ruteo: true`).
@@ -29,8 +29,9 @@ Usa `metodos_tiempos/rubricas.md`:
 - **§5 Matriz de ruteo:** evalúa cada tarea en los 4 ejes (volumen, variabilidad, estructura de entrada,
   nivel de juicio) y asigna `ruteo ∈ {Humano, Automatización, IA, Hiperautomatización}` + `pct_reduccion`
   (usa el rango por defecto del destino) + `herramienta_candidata`.
-  - Prioriza el **stack SURA** para producción (Power Automate, Power Apps, Copilot/Copilot Studio, Power BI;
-    ver `60_Indicador_IA/Guia_agentes_digitales.md`). Copilot no es la única opción: justifica la elección.
+  - Prioriza las herramientas **ya licenciadas en la organización**: en un ecosistema Microsoft, Power
+    Automate, Power Apps, Copilot/Copilot Studio, Power BI; en otros ecosistemas, sus equivalentes
+    (Zapier/Make/n8n, AppSheet/Retool, Gemini/Claude/ChatGPT, Looker/Tableau). Justifica la elección.
 - **§4 Ahorro:** `ahorro_h_mes = (tiempo_estandar_min/60) × volumen_mes × pct_reduccion`; y `$/mes` con costo hora.
 - **§8 Bienestar:** **no rutees a tecnología** una tarea con `candidatura_bienestar: No_automatizar`
   (sobrecarga organizacional → elévala como gestión). Para **cada** tarea ruteada a tecnología define una
@@ -39,10 +40,10 @@ Usa `metodos_tiempos/rubricas.md`:
 
 ## QUÉ DEBES PRODUCIR
 1. **Roadmap de ruteo** (tabla por tarea, con ahorro y herramienta).
-2. **Batería de indicadores SURA** según `plantillas/bateria_indicadores_SURA.md`
+2. **Batería de indicadores** según `plantillas/bateria_indicadores.md`
    (≤5, SMART, con línea base, meta coherente con %reducción, **etiqueta Persona vs. Agente**, lectura obligatoria).
-3. **≥1 caso de uso** según `plantillas/caso_de_uso_MAC.md`, eligiendo la tarea/cluster de **mayor impacto**
-   (mayor `ahorro_h_mes` o mayor impacto en las 5 dimensiones SURA). Compromiso cuantificado.
+3. **≥1 caso de uso** según `plantillas/caso_de_uso.md`, eligiendo la tarea/cluster de **mayor impacto**
+   (mayor `ahorro_h_mes` o mayor impacto en las 5 dimensiones de negocio). Compromiso cuantificado.
 
 ## REGLAS
 - **No automatizar desperdicio:** si una tarea debió eliminarse en B, no la rutees a tecnología.
@@ -69,20 +70,20 @@ totales: { ahorro_h_mes: 0.0, ahorro_mes_cop: 0, supuestos: ["..."] }
 ```
 Y la misma información en una **tabla legible** ordenada por `ahorro_h_mes` descendente.
 
-### Parte 2 — Batería de indicadores SURA
-Rellena `plantillas/bateria_indicadores_SURA.md` (con la lectura persona/agente y el checklist).
+### Parte 2 — Batería de indicadores
+Rellena `plantillas/bateria_indicadores.md` (con la lectura persona/agente y el checklist).
 
-### Parte 3 — Caso(s) de uso (formato MAC)
-Rellena `plantillas/caso_de_uso_MAC.md` para el de mayor impacto (y lista los demás candidatos priorizados).
+### Parte 3 — Caso(s) de uso (plantilla de caso de uso)
+Rellena `plantillas/caso_de_uso.md` para el de mayor impacto (y lista los demás candidatos priorizados).
 
 ## CHECKLIST ANTES DE ENTREGAR
 - [ ] Cada tarea ruteada con %reducción, herramienta y ahorro cuantificado.
 - [ ] Separación clara persona (potenciar) vs. agente (automatizar).
 - [ ] Batería ≤5 indicadores, SMART, línea base, etiqueta persona/agente, metas coherentes con el ahorro.
-- [ ] ≥1 caso de uso con impacto en ≥1 de las 5 dimensiones SURA y compromiso cuantificado.
-- [ ] Stack de producción SURA priorizado; elección justificada.
+- [ ] ≥1 caso de uso con impacto en ≥1 de las 5 dimensiones de negocio y compromiso cuantificado.
+- [ ] Herramientas ya disponibles en la organización priorizadas; elección justificada.
 - [ ] Gobierno de datos verificado (privado/agregado).
 - [ ] Cada tarea ruteada tiene **salvaguarda**; ninguna `No_automatizar` (sobrecarga organizacional) fue automatizada.
 
-> **Cierre de la cadena.** Las salidas de C alimentan el **Entregable 1** (batería) y el **Entregable 2**
-> (caso de uso) del Indicador IA, y el **roadmap** orienta la priorización 2027 (que automatiza P5).
+> **Cierre de la cadena.** Las salidas de C son tu **análisis del proceso con su batería de indicadores**
+> y tu **caso de uso con compromiso cuantificado**; el roadmap orienta qué implementar primero (P5 lo automatiza).

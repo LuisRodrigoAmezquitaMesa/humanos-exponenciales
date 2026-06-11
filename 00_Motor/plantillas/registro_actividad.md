@@ -1,13 +1,15 @@
 # Plantilla — Registro guiado de actividad (insumo de estructura para el Prompt A)
 
-> **Para qué:** aportar la **estructura** que la traza digital (Viva/Graph) no ve — qué tareas existen, su
+> **Para qué:** aportar la **estructura** que la traza digital no ve — qué tareas existen, su
 > entregable, volumen y nivel de juicio. **No es un diario de tiempos.** Los **tiempos los propone el sistema
 > desde Viva** y tú los **confirmas/ajustas**.
 >
 > **Cómo se usa (dos momentos, bajo esfuerzo):**
 > 1. **Registro guiado único** (~15–20 min, una vez por proceso): llenas la estructura de abajo.
 > 2. **Confirmación periódica ligera** (~5 min): cada cierto tiempo revisas los tiempos/volúmenes que el
->    sistema estimó desde Viva y los validas o corriges.
+>    sistema estimó desde tu traza digital y los validas o corriges.
+>
+> ¿No sabes qué es la traza digital o cómo obtenerla en tu ecosistema? Lee [`../GUIA_DE_INSUMOS.md`](../GUIA_DE_INSUMOS.md).
 >
 > Principio: **la percepción engaña** (METR 2025) → lo que escribas a mano de tiempos es `[SUPUESTO]` hasta
 > triangularlo con la traza. Privacidad: tu dato es **privado**; al escalar a equipo, **agregado y anonimizado**.

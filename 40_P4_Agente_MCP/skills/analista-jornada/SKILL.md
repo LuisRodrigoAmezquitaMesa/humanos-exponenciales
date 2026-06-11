@@ -38,5 +38,5 @@ Este agente se construye con **Claude Code** (recomendado). Alternativas evaluad
 **Cursor** (mismo `.mcp.json`, edición asistida) y **GitHub Copilot** (pair-programming del servidor/skills).
 
 ## Espejo de producción
-En SURA, este agente es un **agente de Copilot Studio** con el conector de Graph nativo; las skills →
+En un entorno corporativo M365, este agente sería un **agente de Copilot Studio** con el conector de Graph nativo; las skills →
 Actions/Topics; el contexto → knowledge. Ver `../espejo_copilot_studio.md`. La lógica es la misma.
